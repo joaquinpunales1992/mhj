@@ -321,8 +321,8 @@ def _notify(claim):
             f"It will reach you within {days} working days. Part of it is a call "
             "to the local municipal office about what may and may not be built on "
             "the parcel, which is why it takes a few days rather than minutes.\n\n"
-            "If there is anything specific you want us to look at, reply to this "
-            "email and we'll fold it in.\n\n"
+            "If there is anything specific you want us to look at, tell us at "
+            "https://akiyainjapan.com/contact/?topic=report and we'll fold it in.\n\n"
             "— My Akiya in Japan\nhttps://akiyainjapan.com"
         ),
         to=[claim.email],
@@ -335,8 +335,7 @@ def _notify(claim):
             f"Member: {claim.name or '(no name)'} <{claim.email}>\n"
             f"Listing: {claim.listing_url or '(none given)'}\n"
             # The property page no longer asks for notes, so this line only
-            # appears when something actually arrived — from a reply to the
-            # confirmation email, or a future surface that does ask.
+            # appears when a surface that does ask has supplied some.
             + (f"Their notes: {claim.buyer_notes}\n" if claim.buyer_notes else "")
             + "\n"
             f"Start with: manage.py desk_report {claim.listing_id or '<pk>'}\n"

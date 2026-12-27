@@ -45,7 +45,8 @@
 
     <p>
       We'll send the call link before we speak. Need to move it, or can't make
-      it after all? Reply to the confirmation email — rescheduling is free.
+      it after all? <a href="{% url 'contact' %}?topic=booking">Send us a message</a>
+      — rescheduling is free.
     </p>
     <a class="cta" href="/">Keep browsing homes</a>
 
@@ -58,8 +59,8 @@
     <p>
       Nothing is lost: your reference is <b>#{{ booking.pk }}</b> and the slot is
       held. As soon as it clears we'll email your confirmation. If you haven't
-      heard within an hour, reply to this address and quote that reference:
-      <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>.
+      heard within an hour, <a href="{% url 'contact' %}?topic=booking">send us a message</a>
+      and quote that reference.
     </p>
 
   {% elif state == 'failed' %}
@@ -74,7 +75,7 @@
     </p>
     <a class="cta" href="{% url 'consultation' %}#book">Try booking again</a>
     <p style="font-size:.9rem;color:var(--muted);margin-top:1rem;">
-      If it fails twice, email <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>
+      If it fails twice, <a href="{% url 'contact' %}?topic=booking">send us a message</a>
       and we'll book you in by hand.
     </p>
 
@@ -85,9 +86,8 @@
       opened again long after the fact, or the address was edited.
     </p>
     <p>
-      If you were charged, nothing is lost. Email
-      <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a> with the
-      PayPal receipt and we'll find it and confirm your time.
+      If you were charged, nothing is lost. <a href="{% url 'contact' %}?topic=booking">Send us a message</a>
+      with the PayPal transaction ID from your receipt and we'll find it and confirm your time.
     </p>
     <a class="cta" href="{% url 'consultation' %}#book">Back to booking</a>
   {% endif %}

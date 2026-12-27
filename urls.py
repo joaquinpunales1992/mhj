@@ -4,6 +4,7 @@ from social import views as social_views
 from membership.utils import notify_user_expressed_interest
 from membership import views as membership_views
 from membership import consultations as consultation_views
+from membership import contact as contact_views
 from membership import desk_reports as desk_report_views
 from membership.paypal import webhook as paypal_webhook
 from django.urls import path, include, re_path
@@ -21,6 +22,7 @@ urlpatterns = [
         name="region_listing",
     ),
     path("about/", front_views.about, name="about"),
+    path("contact/", contact_views.contact, name="contact"),
     path("how-to-buy/", front_views.how_to_buy, name="how_to_buy"),
     path("faqs/", front_views.faqs, name="faqs"),
     # Required by anyone who reviews an app that touches this site — TikTok's

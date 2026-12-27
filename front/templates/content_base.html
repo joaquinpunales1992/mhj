@@ -88,6 +88,7 @@
         <a href="{% url 'how_to_buy' %}">How to buy</a>
         <a href="{% url 'faqs' %}">FAQs</a>
         <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
         <a href="{% url 'pricing' %}">Pricing</a>
         <a href="{% url 'privacy' %}">Privacy</a>
         <a href="{% url 'terms' %}">Terms</a>
@@ -102,7 +103,7 @@
         <a href="{% url 'region_listing' 'fukuoka' %}">Houses in Fukuoka</a>
       </div>
     </div>
-    <div class="site-footer-bottom">&copy; My Akiya in Japan &middot; <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a></div>
+    <div class="site-footer-bottom">&copy; My Akiya in Japan &middot; <a href="{% url 'contact' %}">Contact us</a></div>
   </footer>
 </body>
 </html>

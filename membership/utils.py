@@ -16,7 +16,6 @@ def notification_email(subject: str, body: str, to=None):
         body=body,
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=recipients,
-        reply_to=["hello@akiyainjapan.com"],
     )
 
     email.content_subtype = "html"

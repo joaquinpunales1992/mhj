@@ -208,6 +208,9 @@ LEAD_NOTIFICATION_EMAILS = env.list(
     "LEAD_NOTIFICATION_EMAILS", default=["joaquinpunales@gmail.com"]
 )
 AGENT_NOTIFICATION_EMAILS = env.list("AGENT_NOTIFICATION_EMAILS", default=[])
+# Default inbox for bookings and desk reports. Not EMAIL_HOST_USER: that is the
+# account mail is sent *from*, and nobody reads it.
+DEFAULT_NOTIFY_EMAIL = next(iter(LEAD_NOTIFICATION_EMAILS), "")
 
 # METERED ACCESS
 # How many distinct properties each tier may open before the detail locks.
@@ -283,7 +286,7 @@ DESK_REPORT_TURNAROUND_DAYS = env.int("DESK_REPORT_TURNAROUND_DAYS", default=3)
 # complete live listing", so the example cannot go stale when a listing is
 # retired — but pin it once you have one you like.
 DESK_REPORT_SAMPLE_PK = env.int("DESK_REPORT_SAMPLE_PK", default=0)
-DESK_REPORT_NOTIFY_EMAIL = env("DESK_REPORT_NOTIFY_EMAIL", default=EMAIL_HOST_USER)
+DESK_REPORT_NOTIFY_EMAIL = env("DESK_REPORT_NOTIFY_EMAIL", default=DEFAULT_NOTIFY_EMAIL)
 
 # The agent takes these calls from Japan, so availability is defined in their
 # local time and converted for whoever is booking. Japan has no DST, but the
@@ -315,8 +318,8 @@ CONSULT_HORIZON_DAYS = env.int("CONSULT_HORIZON_DAYS", default=21)
 # How long a slot is held while the visitor is on PayPal. Long enough to finish
 # a checkout, short enough that an abandoned one frees the slot quickly.
 CONSULT_HOLD_MINUTES = env.int("CONSULT_HOLD_MINUTES", default=20)
-# Where booking notifications go. Defaults to the mailbox everything else uses.
-CONSULT_NOTIFY_EMAIL = env("CONSULT_NOTIFY_EMAIL", default=EMAIL_HOST_USER)
+# Where booking notifications go. Defaults to the first lead-alert address.
+CONSULT_NOTIFY_EMAIL = env("CONSULT_NOTIFY_EMAIL", default=DEFAULT_NOTIFY_EMAIL)
 
 # Internationalization
 # https://docs.djangoproject.com/en/4.1/topics/i18n/

@@ -94,8 +94,8 @@
       You have used all {{ allowance.per_month }} of this month's reports.{% if allowance.days_until_next %}
       The next one is available in
       <b>{{ allowance.days_until_next }} day{{ allowance.days_until_next|pluralize }}</b>.{% endif %}
-      If it can't wait, email
-      <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>.
+      If it can't wait,
+      <a href="{% url 'contact' %}?topic=report">send us a message</a>.
     {% endif %}
   </p>
 {% else %}

@@ -26,7 +26,7 @@ NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 
 # Nominatim's usage policy requires an identifying User-Agent and at most one
 # request per second. Both are conditions of the free service, not politeness.
-USER_AGENT = "MyAkiyaInJapan/1.0 (+https://akiyainjapan.com; hello@akiyainjapan.com)"
+USER_AGENT = "MyAkiyaInJapan/1.0 (+https://akiyainjapan.com/contact/)"
 REQUEST_INTERVAL_SECONDS = 1.1
 
 # Give up on a key after this many failed attempts so repeated runs don't keep

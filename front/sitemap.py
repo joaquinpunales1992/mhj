@@ -15,6 +15,7 @@ def display_sitemaps(request):
         {"url": reverse("how_to_buy"), "priority": "0.7", "changefreq": "monthly"},
         {"url": reverse("faqs"), "priority": "0.7", "changefreq": "monthly"},
         {"url": reverse("about"), "priority": "0.6", "changefreq": "monthly"},
+        {"url": reverse("contact"), "priority": "0.6", "changefreq": "monthly"},
     ]
 
     # Region landing pages (one per prefecture we cover).

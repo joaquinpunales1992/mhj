@@ -12,8 +12,8 @@
      offers related services.
      {% if legal_entity %}It is operated by {{ legal_entity }}.{% endif %}
      For anything to do with this policy, including any request about your own
-     information, contact
-     <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>.</p>
+     information,
+     <a href="{% url 'contact' %}?topic=privacy">contact us</a>.</p>
 
   <h2>Information we collect</h2>
   <ul>
@@ -63,8 +63,7 @@
   <p>You can ask us to provide a copy of the information we hold about you, to
      correct it, to delete it, or to stop sending you messages. Depending on
      where you live you may have further rights, including the right to complain
-     to a data protection authority. Contact
-     <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a> and we
+     to a data protection authority. <a href="{% url 'contact' %}?topic=privacy">Contact us</a> and we
      will deal with your request.</p>
 
   <h2>Children</h2>

@@ -115,8 +115,9 @@ def _visitor_body(booking):
         "The calendar invitation is attached, and we will email the call link "
         "before we speak.",
         "",
-        "Need to move it or can't make it? Reply to this email and we will sort "
-        "it out — no charge for rescheduling.",
+        "Need to move it or can't make it? Tell us here and we will sort it out "
+        "— no charge for rescheduling:",
+        "https://akiyainjapan.com/contact/?topic=booking",
         "",
         "See you then,",
         "My Akiya in Japan",
@@ -162,16 +163,20 @@ def send_confirmation(booking):
     local = booking.starts_at.astimezone(_zone(visitor_zone))
     sent = 0
 
-    for to, subject, body in (
+    # The payer gets no reply-to: ours is a private address, and their email
+    # links to the contact form. Replying to our copy answers the payer.
+    for to, subject, body, reply_to in (
         (
             [booking.email],
             f"Your akiya consultation — {local:%a %d %b, %H:%M}",
             _visitor_body(booking),
+            None,
         ),
         (
             [settings.CONSULT_NOTIFY_EMAIL],
             f"Paid consultation #{booking.pk} — {booking.name}",
             _owner_body(booking),
+            [booking.email],
         ),
     ):
         try:
@@ -179,7 +184,7 @@ def send_confirmation(booking):
                 subject=subject,
                 body=body,
                 to=to,
-                reply_to=[settings.CONSULT_NOTIFY_EMAIL],
+                reply_to=reply_to,
             )
             # Mimetype without charset: EmailMessage appends its own, and
             # passing one here produced a duplicated

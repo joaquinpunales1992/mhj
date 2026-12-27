@@ -1,0 +1,51 @@
+{% extends "content_base.html" %}
+{% block title %}Contact Us | My Akiya in Japan{% endblock %}
+{% block description %}Get in touch with My Akiya in Japan about buying a house in Japan, a booking, Pro membership or your account.{% endblock %}
+{% block canonical %}https://akiyainjapan.com/contact/{% endblock %}
+{% block content %}
+  {% if sent %}
+    <h1>Message sent</h1>
+    <p class="lead">Thank you — we have your message and will reply by email.</p>
+    <a class="cta" href="/">Browse available homes</a>
+  {% else %}
+    <h1>Contact us</h1>
+    <p class="lead">Send us a message and we'll reply by email.</p>
+
+    <form class="contact-form" method="post" action="{% url 'contact' %}">
+      {% csrf_token %}
+      {{ form.from_url }}
+      {% for field in form.visible_fields %}
+        {% if field.name == "website" %}
+          {% comment %}Honeypot — see membership/contact.py. Off-screen rather than type=hidden, which scripts skip.{% endcomment %}
+          <div class="contact-website" aria-hidden="true">
+            <label for="id_website">Leave this empty</label>
+            <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+          </div>
+        {% else %}
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for error in field.errors %}<p class="contact-error" role="alert">{{ error }}</p>{% endfor %}
+        {% endif %}
+      {% endfor %}
+      <button type="submit" class="cta">Send message</button>
+      <p class="contact-note">We use your details only to answer you. See our <a href="{% url 'privacy' %}">privacy policy</a>.</p>
+    </form>
+
+    <style>
+      .contact-form { max-width: 34rem; }
+      .contact-form label { display: block; font-weight: 600; font-size: .92rem; margin: 1rem 0 .3rem; }
+      .contact-form input, .contact-form select, .contact-form textarea {
+        width: 100%; font: inherit; color: var(--fg); background: #fff;
+        border: 1px solid var(--border); border-radius: 8px; padding: .65rem .8rem;
+      }
+      .contact-form textarea { resize: vertical; }
+      .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus {
+        outline: 2px solid var(--primary); outline-offset: 1px;
+      }
+      .contact-form button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; margin-top: 1.25rem; }
+      .contact-website { position: absolute; left: -9999px; }
+      .contact-error { color: #b91c1c; font-size: .9rem; margin: .3rem 0 0; }
+      .contact-note { color: var(--muted); font-size: .88rem; margin-top: .9rem; }
+    </style>
+  {% endif %}
+{% endblock %}

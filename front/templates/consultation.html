@@ -182,15 +182,15 @@
           <p class="consult-note" id="bkError" hidden></p>
           <p class="consult-note">
             You'll pay with PayPal, then come straight back here with the time
-            confirmed. Need to move it later? Reply to the confirmation email —
-            rescheduling is free.
+            confirmed. Need to move it later? <a href="{% url 'contact' %}?topic=booking">Send us a message</a>
+            — rescheduling is free.
           </p>
         </div>
       </form>
     {% else %}
       <p class="consult-note consult-note-warn">
         There are no free slots in the next {{ lead_hours }} hours to three weeks.
-        Email <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>
+        <a href="{% url 'contact' %}?topic=booking">Send us a message</a>
         and we'll find you a time.
       </p>
     {% endif %}

@@ -100,7 +100,7 @@ class LegalPageTests(TestCase):
         the reminder that the page needs updating too.
         """
         body = self.client.get("/privacy/").content.decode()
-        for claim in ("Google", "PayPal", "hello@akiyainjapan.com"):
+        for claim in ("Google", "PayPal", "/contact/"):
             self.assertIn(claim, body, f"the privacy policy no longer mentions {claim}")
 
     def test_no_operator_is_named_until_one_is_configured(self):
@@ -118,7 +118,7 @@ class LegalPageTests(TestCase):
             body = self.client.get("/terms/").content.decode()
             self.assertIn("11. Contact", body)
             self.assertNotIn("Governing law", body)
-            self.assertIn("hello@akiyainjapan.com", body)
+            self.assertIn("/contact/?topic=privacy", body)
 
     def test_the_jurisdiction_and_its_heading_show_once_chosen(self):
         with override_settings(LEGAL_GOVERNING_LAW="Governed by the law of Japan."):

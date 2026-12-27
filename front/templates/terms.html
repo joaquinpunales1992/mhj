@@ -90,5 +90,5 @@
   <h2>11. {% if governing_law %}Governing law and contact{% else %}Contact{% endif %}</h2>
   {% if governing_law %}<p>{{ governing_law }}</p>{% endif %}
   <p>Questions about these terms:
-     <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>.</p>
+     <a href="{% url 'contact' %}?topic=privacy">contact us</a>.</p>
 {% endblock %}

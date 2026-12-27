@@ -3140,8 +3140,8 @@ document.addEventListener('DOMContentLoaded', () => {
                       One button, nothing to fill in. An optional field asks a
                       question the member does not have to answer, which is a
                       reason to hesitate on the one action we want them to take —
-                      and they can reply to the confirmation email with anything
-                      specific, which the email invites.
+                      and the confirmation email links to the contact form for
+                      anything specific.
                     {% endcomment %}
                     <button type="submit" class="pp-deskreport-btn" id="drSubmit">
                       Get the full report on this house
@@ -3159,8 +3159,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     reports.{% if desk_allowance.days_until_next %} The next one is
                     available in {{ desk_allowance.days_until_next }}
                     day{{ desk_allowance.days_until_next|pluralize }}.{% endif %}
-                    If it can't wait, email
-                    <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a>.
+                    If it can't wait,
+                    <a href="{% url 'contact' %}?topic=report">send us a message</a>.
                   </p>
                 {% else %}
                   <a class="pp-deskreport-btn"
@@ -3323,6 +3323,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="{% url 'how_to_buy' %}">How to buy</a>
         <a href="{% url 'faqs' %}">FAQs</a>
         <a href="{% url 'about' %}">About</a>
+        <a href="{% url 'contact' %}">Contact</a>
         <a href="{% url 'pricing' %}">Pricing</a>
         <a href="{% url 'privacy' %}">Privacy</a>
         <a href="{% url 'terms' %}">Terms</a>
@@ -3337,7 +3338,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="{% url 'region_listing' 'fukuoka' %}">Houses in Fukuoka</a>
       </div>
     </div>
-    <div class="site-footer-bottom">&copy; My Akiya in Japan &middot; <a href="mailto:hello@akiyainjapan.com">hello@akiyainjapan.com</a></div>
+    <div class="site-footer-bottom">&copy; My Akiya in Japan &middot; <a href="{% url 'contact' %}">Contact us</a></div>
   </footer>
 
   <style>

@@ -413,7 +413,7 @@ PREVIEW_PHOTO_LIMIT = 8
 
 # Both legal pages carry the same date, because they were written together and a
 # reader comparing them should not have to wonder which is current.
-LEGAL_LAST_UPDATED = "24 August 2026"
+LEGAL_LAST_UPDATED = "27 December 2026"
 
 
 def _legal_context():
@@ -704,9 +704,8 @@ def submit_premium_request(request):
     confirmation = EmailMessage(
         subject="Your Akiya in Japan - Premium Account Request",
         body=html_message,
-        from_email="hello@akiyainjapan.com",
+        from_email=settings.DEFAULT_FROM_EMAIL,
         to=[user_email],
-        reply_to=["hello@akiyainjapan.com"],
     )
     confirmation.content_subtype = "html"
     try:
@@ -799,9 +798,8 @@ def submit_interest_request(request):
     confirmation = EmailMessage(
         subject="Your Akiya in Japan - We received your enquiry",
         body=html_message,
-        from_email="hello@akiyainjapan.com",
+        from_email=settings.DEFAULT_FROM_EMAIL,
         to=[email],
-        reply_to=["hello@akiyainjapan.com"],
     )
     confirmation.content_subtype = "html"
     try:
@@ -849,10 +847,9 @@ def send_booking_confirmation(request):
         email = EmailMessage(
             subject="Your Akiya in Japan - Booking Confirmation",
             body=html_message,
-            from_email="hello@akiyainjapan.com",
+            from_email=settings.DEFAULT_FROM_EMAIL,
             to=[user_email],
             bcc=["joaquinpunales@gmail.com"],
-            reply_to=["hello@akiyainjapan.com"],
         )
 
         email.content_subtype = "html"

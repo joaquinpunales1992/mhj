@@ -1,4 +1,5 @@
 from datetime import timedelta
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from django.conf import settings
@@ -7,8 +8,10 @@ from django.contrib.auth.models import User
 from django.db.models import Count, Q
 from django.utils import timezone
 from django.utils.html import format_html
+from django.utils.text import Truncator
 
 from membership.models import (
+    ContactMessage,
     DeskReportRequest,
     InspectionRequest,
     Consultation,
@@ -525,3 +528,34 @@ class InspectionRequestAdmin(admin.ModelAdmin):
                 obj.listing_url, obj.listing_location or "listing",
             )
         return obj.listing_location or "—"
+
+
+@admin.register(ContactMessage)
+class ContactMessageAdmin(admin.ModelAdmin):
+    """The inbox for /contact/. What the sender wrote is read-only; the status
+    and your notes are yours to change."""
+
+    list_display = ("created_at", "name", "reply_link", "topic", "excerpt", "status")
+    list_filter = ("status", "topic", "created_at")
+    list_editable = ("status",)
+    search_fields = ("name", "email", "message", "internal_notes")
+    date_hierarchy = "created_at"
+    readonly_fields = ("created_at", "name", "reply_link", "topic", "message",
+                       "from_url", "user")
+    fields = readonly_fields + ("status", "internal_notes")
+
+    @admin.display(description="Email (click to reply)", ordering="email")
+    def reply_link(self, obj):
+        return format_html(
+            '<a href="mailto:{}?subject={}">{}</a>',
+            quote(obj.email, safe="@"),
+            quote("Re: your message to My Akiya in Japan"),
+            obj.email,
+        )
+
+    @admin.display(description="Message")
+    def excerpt(self, obj):
+        return Truncator(obj.message).chars(80)
+
+    def has_add_permission(self, request):
+        return False

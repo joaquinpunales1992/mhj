@@ -48,7 +48,8 @@
     <div id="paypal-button-container" style="max-width:380px;margin:1.25rem 0;"></div>
     <p id="pro-error" hidden style="color:#b91c1c;font-size:.92rem;">
       Something went wrong setting up your subscription. Nothing has been
-      charged — please try again, or email hello@akiyainjapan.com.
+      charged — please try again, or
+      <a href="{% url 'contact' %}?topic=pro">contact us</a>.
     </p>
 
     <script src="https://www.paypal.com/sdk/js?client-id={{ paypal_client_id }}&vault=true&intent=subscription"></script>
@@ -115,27 +116,27 @@
       moment it's live — and you'll get the first month free for being early.
     </p>
     {% comment %}
-      Still a mailto in the href, and the handler below cancels it: with JS the
-      click is recorded silently, and without JS it does what it always did.
+      A real link in the href, and the handler below cancels it: with JS the
+      click is recorded silently, and without JS it opens the contact form.
       A href="#" here would mean a no-JS visitor clicks and nothing happens —
       the one outcome worse than not logging them.
     {% endcomment %}
     <a class="cta" id="pro-wanted"
-       href="mailto:hello@akiyainjapan.com?subject=I%20want%20Pro">Tell us you want Pro</a>
+       href="{% url 'contact' %}?topic=pro">Tell us you want Pro</a>
     <p id="pro-wanted-done" hidden style="margin-top:1rem;font-weight:600;">
       Noted{% if request.user.email %}, {{ request.user.email }}{% endif %} — you're
       on the list, and you'll hear from us the day Pro opens.
     </p>
     <p id="pro-wanted-failed" hidden style="margin-top:1rem;font-size:.92rem;">
-      We couldn't record that — please email
-      <a href="mailto:hello@akiyainjapan.com?subject=I%20want%20Pro">hello@akiyainjapan.com</a>
+      We couldn't record that — please
+      <a href="{% url 'contact' %}?topic=pro">send us a message</a>
       and we'll add you by hand.
     </p>
 
     <script>
       // Unlike the subscribe button, this click *is* the whole event — there is
       // no PayPal step behind it to prove intent later. So it waits for the
-      // response and falls back to the mailto on failure, rather than
+      // response and falls back to the contact form on failure, rather than
       // fire-and-forget: a dropped request here loses the lead entirely.
       document.getElementById('pro-wanted').addEventListener('click', function (event) {
         event.preventDefault();

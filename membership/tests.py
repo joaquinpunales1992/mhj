@@ -21,6 +21,7 @@ from inventory.models import Property
 from membership.metering import check_access
 from membership.models import (
     Consultation,
+    ContactMessage,
     ProAttempt,
     PropertyView,
     Subscription,
@@ -615,6 +616,11 @@ class ConsultationBookingTests(TestCase):
         self.assertIn("Europe/Madrid", payer.body)
         self.assertIn("Asia/Tokyo", payer.body)
         self.assertEqual(payer.attachments[0][0], "consultation.ics")
+        # Nobody may be told to reply to an address that is not read, or be
+        # shown the private one that is.
+        self.assertIn("/contact/?topic=booking", payer.body)
+        self.assertEqual(payer.reply_to, [])
+        self.assertEqual(django_mail.outbox[1].reply_to, [booking.email])
 
 
 @override_settings(
@@ -1488,3 +1494,58 @@ class DeskReportExampleTests(TestCase):
         body = self.client.get("/desk-report/").content.decode()
         self.assertIn("3 reports", body)
         self.assertNotIn("US$39", body)
+
+
+@override_settings(ALLOWED_HOSTS=["testserver"])
+class ContactFormTests(TestCase):
+    """The replacement for a mailbox that stopped existing.
+
+    What matters is that a message cannot be lost: the row is the only copy.
+    """
+
+    URL = "/contact/"
+
+    def post(self, **changes):
+        data = {"name": "Ana", "email": "ana@example.com", "topic": "general",
+                "message": "Is the roof sound?", **changes}
+        return self.client.post(self.URL, data)
+
+    def test_a_message_is_saved_for_the_admin_and_not_emailed(self):
+        from django.core import mail
+        self.assertRedirects(self.post(), "/contact/?sent=1")
+        saved = ContactMessage.objects.get()
+        self.assertEqual(saved.message, "Is the roof sound?")
+        self.assertEqual(saved.status, ContactMessage.STATUS_NEW)
+        self.assertEqual(mail.outbox, [])
+
+    def test_an_unanswerable_message_is_refused_and_not_lost(self):
+        response = self.post(email="nope")
+        self.assertContains(response, "Is the roof sound?", status_code=400)
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_the_honeypot_drops_the_message_without_saying_so(self):
+        self.assertRedirects(self.post(website="http://spam"), "/contact/?sent=1")
+        self.assertFalse(ContactMessage.objects.exists())
+
+    def test_the_topic_in_a_link_is_preselected(self):
+        response = self.client.get(self.URL + "?topic=booking")
+        self.assertContains(response, '<option value="booking" selected>')
+        self.assertEqual(self.client.get(self.URL + "?topic=junk").status_code, 200)
+
+    def test_the_admin_can_read_and_work_through_messages(self):
+        self.post()
+        self.client.force_login(User.objects.create_superuser("boss", "b@x.com", "pw"))
+        inbox = "/admin/membership/contactmessage/"
+        self.assertContains(self.client.get(inbox), "mailto:ana@example.com")
+        pk = ContactMessage.objects.get().pk
+        self.client.post(f"{inbox}{pk}/change/",
+                         {"status": "replied", "internal_notes": "Answered."})
+        self.assertEqual(ContactMessage.objects.get().status, "replied")
+
+    def test_no_template_still_sends_people_to_the_old_mailbox(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent / "front" / "templates"
+        templates = list(root.rglob("*.html"))
+        self.assertTrue(templates)
+        for path in templates:
+            self.assertNotIn("hello@akiyainjapan.com", path.read_text(), path.name)

@@ -722,3 +722,69 @@ class DeskReportRequest(models.Model):
         if not (self.is_owed and self.created_at):
             return None
         return (timezone.now() - self.created_at).days
+
+
+class ContactMessage(models.Model):
+    """A message from the /contact/ form. This table is the inbox.
+
+    There is no shared mailbox behind the site any more and no email is sent, so
+    nothing else holds these.
+    """
+
+    TOPIC_GENERAL = "general"
+    TOPIC_BOOKING = "booking"
+    TOPIC_PRO = "pro"
+    TOPIC_REPORT = "report"
+    TOPIC_PRIVACY = "privacy"
+    TOPIC_CHOICES = [
+        (TOPIC_GENERAL, "General enquiry"),
+        (TOPIC_BOOKING, "A consultation or payment"),
+        (TOPIC_PRO, "Pro membership"),
+        (TOPIC_REPORT, "A desk report"),
+        (TOPIC_PRIVACY, "Privacy, terms or my data"),
+    ]
+
+    STATUS_NEW = "new"
+    STATUS_REPLIED = "replied"
+    STATUS_CLOSED = "closed"
+    STATUS_CHOICES = [
+        (STATUS_NEW, "New — needs a reply"),
+        (STATUS_REPLIED, "Replied"),
+        (STATUS_CLOSED, "Closed, no reply needed"),
+    ]
+
+    name = models.CharField(max_length=120)
+    email = models.EmailField()
+    topic = models.CharField(
+        max_length=16, choices=TOPIC_CHOICES, default=TOPIC_GENERAL
+    )
+    message = models.TextField(max_length=5000)
+    user = models.ForeignKey(
+        "auth.User",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="contact_messages",
+        help_text="Set when the sender was signed in.",
+    )
+    # Not a URLField: it comes from the browser, and a strange referrer is no
+    # reason to refuse somebody's message.
+    from_url = models.CharField(
+        "sent from", max_length=500, blank=True, default="",
+        help_text="The page they were on before the contact form.",
+    )
+    status = models.CharField(
+        max_length=16, choices=STATUS_CHOICES, default=STATUS_NEW, db_index=True
+    )
+    internal_notes = models.TextField(
+        blank=True, default="", help_text="Your notes. Never shown to the sender."
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Contact message"
+        verbose_name_plural = "Contact messages"
+
+    def __str__(self):
+        return f"{self.name} — {self.get_topic_display()} ({self.status})"
